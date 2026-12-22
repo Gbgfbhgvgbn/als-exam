@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ALS · הכנה למבחן</title>
+<meta name="description" content="הכנה מדעית למבחן פרוטוקולי ALS — שיעורים קצרים, חזרות חכמות ותרחישים.">
+<meta name="theme-color" content="#58cc02">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+:root{--green:#58cc02;--green-d:#46a302;--blue:#1cb0f6;--red:#ff4b4b;--yellow:#ffc800;--ink:#3c3c3c;--mut:#777;--line:#e5e5e5;--bg:#fff;--soft:#f7f7f7}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Hebrew",sans-serif;color:var(--ink);background:var(--bg)}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:560px;margin:0 auto;padding:0 20px 110px}
+header{position:sticky;top:0;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);z-index:5;border-bottom:2px solid var(--line)}
+.hbar{max-width:560px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:16px;font-weight:800}
+.logo{color:var(--green);font-size:22px;letter-spacing:.5px}
+.stat{margin-inline-start:auto;display:flex;gap:16px;color:var(--mut);font-size:15px}
+.stat b{color:var(--ink)}
+.hero{text-align:center;padding:34px 0 8px}
+.hero h1{font-size:30px;margin:0 0 8px;line-height:1.25}
+.hero p{color:var(--mut);margin:0;line-height:1.6}
+.path{display:flex;flex-direction:column;align-items:center;gap:26px;padding:34px 0 10px}
+.unit{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.node{width:76px;height:76px;border-radius:50%;border:0;color:#fff;font-size:32px;background:var(--green);box-shadow:0 6px 0 var(--green-d);transition:transform .1s}
+.node:active{transform:translateY(4px);box-shadow:0 2px 0 var(--green-d)}
+.node.done{background:var(--yellow);box-shadow:0 6px 0 #e0a800}
+.unit:nth-child(4n+2){transform:translateX(64px)} .unit:nth-child(4n+4){transform:translateX(-64px)}
+.unit .t{font-weight:800} .unit .d{color:var(--mut);font-size:13px;max-width:220px;line-height:1.45}
+.unit .prog{font-size:12px;color:var(--green-d);font-weight:700}
+.card{border:2px solid var(--line);border-radius:20px;padding:20px;margin:22px 0}
+.card h2{margin:0 0 8px;font-size:19px}.card p{color:var(--mut);line-height:1.65;margin:0}
+.bigbtn{display:block;width:100%;padding:16px;border:0;border-radius:16px;background:var(--green);color:#fff;font-weight:800;font-size:17px;box-shadow:0 5px 0 var(--green-d);margin-top:16px}
+.bigbtn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--green-d)}
+.bigbtn.blue{background:var(--blue);box-shadow:0 5px 0 #1899d6}
+.bigbtn.ghost{background:#fff;color:var(--blue);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+/* lesson */
+#lesson{display:none;min-height:100dvh;flex-direction:column}
+.ltop{max-width:640px;width:100%;margin:0 auto;padding:18px 20px;display:flex;align-items:center;gap:14px}
+.x{background:none;border:0;font-size:24px;color:#afafaf;padding:4px}
+.bar{flex:1;height:16px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .35s}
+.hearts{font-weight:800;color:var(--red)}
+.lbody{flex:1;max-width:640px;width:100%;margin:0 auto;padding:12px 20px 30px}
+.kicker{color:var(--mut);font-weight:700;font-size:13px;margin-bottom:8px}
+.q{font-size:24px;font-weight:800;line-height:1.45;margin:0 0 26px}
+.opts{display:flex;flex-direction:column;gap:12px}
+.opt{text-align:start;background:#fff;border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;padding:16px;font-size:17px;line-height:1.5}
+.opt.sel{border-color:var(--blue);background:#ddf4ff;color:#1899d6}
+.opt.good{border-color:var(--green);background:#d7ffb8}
+.opt.bad{border-color:var(--red);background:#ffdfe0}
+.chip{display:inline-block;margin:4px}
+.foot{border-top:2px solid var(--line);padding:18px 20px calc(18px + env(safe-area-inset-bottom))}
+.footin{max-width:640px;margin:0 auto}
+.foot.ok{background:#d7ffb8}.foot.no{background:#ffdfe0}
+.fb{font-weight:800;font-size:19px;margin-bottom:6px}.fb.ok{color:var(--green-d)}.fb.no{color:#ea2b2b}
+.explain{line-height:1.6;margin-bottom:14px}
+.done{text-align:center;padding:60px 20px}
+.done .big{font-size:64px}.done h2{font-size:28px}
+.method li{margin:10px 0;line-height:1.65;color:var(--ink)}
+.method b{color:var(--green-d)}
+.small{font-size:13px;color:var(--mut);line-height:1.6}
+@media(max-width:420px){.unit:nth-child(4n+2){transform:translateX(42px)}.unit:nth-child(4n+4){transform:translateX(-42px)}.q{font-size:21px}}
+</style>
+</head>
+<body>
+<div id="home">
+<header><div class="hbar"><span class="logo">ALS</span><span>הכנה למבחן</span>
+<div class="stat"><span>🔥 <b id="streak">0</b></span><span>⭐ <b id="xp">0</b></span></div></div></header>
+<main class="wrap">
+<section class="hero"><h1>לומדים פרוטוקולים.<br>שיעור קצר בכל פעם.</h1>
+<p>מבוסס על אוגדן פרוטוקולי ALS של איחוד הצלה (2023)<br>ושיטות למידה מוכחות מחקרית.</p></section>
+<div id="reviewBox"></div>
+<div class="path" id="path"></div>
+<section class="card"><h2>מבחן מדמה</h2><p>30 שאלות מעורבבות מכל הפרוטוקולים, כמו במבחן אמיתי. בלי רמזים, עם ציון בסוף ורשימת נושאים לחיזוק.</p>
+<button class="bigbtn blue" onclick="startExam()">התחלת מבחן מדמה</button></section>
+<section class="card"><h2>תרגול בעל־פה ומעשי</h2><p>המבחן משולב, אז מתרגלים גם לדבר: תרחיש בקול, עם טיימר, ואז בודקים מול רשימת הנקודות. ככה בונים שטף כמו בבחינה.</p>
+<button class="bigbtn" onclick="startOral()">תרגול בעל־פה</button></section>
+<section class="card method"><h2>איך זה עובד — המדע מאחורי</h2>
+<ul style="padding-inline-start:20px;margin:0">
+<li><b>שליפה פעילה:</b> עונים מהזיכרון במקום לקרוא שוב — הדרך החזקה ביותר לזכור.</li>
+<li><b>חזרות מרווחות:</b> טעות חוזרת מהר, הצלחה חוזרת מאוחר יותר — בדיוק לפני ששוכחים.</li>
+<li><b>ערבוב נושאים:</b> במבחן המדמה השאלות מעורבבות, כדי ללמוד להבחין בין פרוטוקולים דומים.</li>
+<li><b>משוב מיידי:</b> אחרי כל תשובה הסבר קצר עם הכלל והמספר הנכון.</li>
+<li><b>מנות קטנות:</b> שיעור של כ־10 שאלות, בלי עומס. עקביות יומית מנצחת מרתון.</li>
+</ul>
+<button class="bigbtn ghost" id="installBtn" style="display:none">התקנת האפליקציה בטלפון</button>
+<p class="small" style="margin-top:14px">כלי לימוד בלבד, לפי מהדורת 2023. במצב אמיתי פועלים לפי הפרוטוקול העדכני והנחיות המוקד.</p></section>
+</main></div>
+
+<div id="lesson">
+<div class="ltop"><button class="x" onclick="quit()" aria-label="יציאה">✕</button>
+<div class="bar"><i id="barFill" style="width:0%"></i></div><span class="hearts" id="hearts">❤️ 5</span></div>
+<div class="lbody" id="lbody"></div>
+<div class="foot" id="foot"><div class="footin" id="footin"></div></div>
+</div>
+
+<script src="data.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+let S=JSON.parse(localStorage.getItem('als')||'{"xp":0,"done":{},"srs":{},"lastDay":"","streak":0}');
+function save(){localStorage.setItem('als',JSON.stringify(S))}
+function today(){return new Date().toDateString()}
+function bumpStreak(){const t=today();if(S.lastDay!==t){const y=new Date(Date.now()-864e5).toDateString();S.streak=(S.lastDay===y)?S.streak+1:1;S.lastDay=t;save()}}
+const ALL=[];UNITS.forEach(u=>u.questions.forEach((q,i)=>ALL.push({...q,unit:u.id,utitle:u.title,key:u.id+':'+i})));
+function due(){const now=Date.now();return ALL.filter(q=>S.srs[q.key]&&S.srs[q.key].due<=now)}
+function renderHome(){
+ $('xp').textContent=S.xp;$('streak').textContent=S.streak;
+ const d=due();
+ $('reviewBox').innerHTML=d.length?`<section class="card"><h2>חזרה חכמה להיום</h2><p>${d.length} שאלות הגיע זמן לחזור עליהן — בדיוק לפני שהן נשכחות.</p><button class="bigbtn" onclick="startReview()">חזרה על ${Math.min(d.length,15)} שאלות</button></section>`:'';
+ $('path').innerHTML=UNITS.map(u=>{const done=S.done[u.id];return `<div class="unit">
+ <button class="node ${done?'done':''}" onclick="startUnit('${u.id}')">${done?'✓':u.icon}</button>
+ <div class="t">${u.title}</div><div class="d">${u.desc}</div>
+ <div class="prog">${done?'הושלם · '+done+'%':'10 שאלות'}</div></div>`}).join('');
+}
+let L=null;
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function startUnit(id){const u=UNITS.find(x=>x.id===id);start(u.questions.map((q,i)=>({...q,unit:id,utitle:u.title,key:id+':'+i})),u.title,id)}
+function startReview(){start(shuffle(due()).slice(0,15),'חזרה חכמה',null)}
+function startOral(){start(shuffle(ALL).slice(0,10).map(q=>({...q,type:'oral'})),'תרגול בעל־פה',null)}
+function startExam(){start(shuffle(ALL).slice(0,30),'מבחן מדמה','exam')}
+function start(qs,title,unitId){L={qs:[...qs],i:0,hearts:5,correct:0,title,unitId,sel:null,order:[],checked:false,total:qs.length};
+ $('home').style.display='none';$('lesson').style.display='flex';show()}
+function quit(){$('lesson').style.display='none';$('home').style.display='block';renderHome()}
+function show(){
+ const q=L.qs[L.i];L.sel=null;L.order=[];L.checked=false;
+ $('barFill').style.width=(L.i/L.total*100)+'%';$('hearts').textContent='❤️ '+L.hearts;
+ let opts='';
+ if(q.type==='oral'){opts=`<div class="card" style="margin:0"><p>🎙️ עני בקול רם, כמו לבוחן: מה עושים, באיזה סדר, ומה המספרים המדויקים?</p><p style="margin-top:12px;font-weight:800" id="timer">0:00</p></div>`;
+  clearInterval(window._tm);let sec=0;window._tm=setInterval(()=>{sec++;const e=$('timer');if(e)e.textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')},1000);
+  setTimeout(enable,10)}
+ else if(q.type==='order'){opts=`<div class="opts">${q.options.map((o,i)=>`<button class="opt" id="o${i}" onclick="pickOrder(${i})">${o}</button>`).join('')}</div>
+ <p class="small">לחצו על הפעולות בסדר הנכון. נבחרו: <b id="picked">—</b></p>`}
+ else{const options=q.type==='tf'?['נכון','לא נכון']:q.options;
+ opts=`<div class="opts">${options.map((o,i)=>`<button class="opt" id="o${i}" onclick="pick(${i})">${o}</button>`).join('')}</div>`}
+ $('lbody').innerHTML=`<div class="kicker">${L.title} · ${q.utitle||''} · שאלה ${L.i+1} מתוך ${L.total}</div><p class="q">${q.q}</p>${opts}`;
+ $('foot').className='foot';$('footin').innerHTML=`<button class="bigbtn" id="checkBtn" onclick="check()" disabled style="opacity:.45;margin:0">${q.type==='oral'?'סיימתי — להראות נקודות':'בדיקה'}</button>`;
+}
+function enable(){const b=$('checkBtn');b.disabled=false;b.style.opacity=1}
+function pick(i){if(L.checked)return;L.sel=i;document.querySelectorAll('.opt').forEach((e,j)=>e.classList.toggle('sel',j===i));enable()}
+function pickOrder(i){if(L.checked||L.order.includes(i))return;L.order.push(i);const e=$('o'+i);e.classList.add('sel');e.textContent=(L.order.length)+'. '+e.textContent;
+ $('picked').textContent=L.order.length+' מתוך '+L.qs[L.i].options.length;if(L.order.length===L.qs[L.i].options.length)enable()}
+function grade(q,ok){
+ const now=Date.now(),cur=S.srs[q.key]||{box:0};
+ cur.box=ok?Math.min(cur.box+1,5):0;
+ const days=[0,1,2,4,7,14][cur.box];
+ cur.due=now+(ok?days*864e5:10*60e3);S.srs[q.key]=cur;save();
+}
+function check(){
+ const q=L.qs[L.i];
+ if(q.type==='oral'){clearInterval(window._tm);L.checked=true;$('foot').className='foot';
+  $('footin').innerHTML=`<div class="fb">נקודות שחייבות להיאמר</div><div class="explain">${q.explain}</div>
+  <div style="display:flex;gap:10px"><button class="bigbtn" style="margin:0;background:var(--red);box-shadow:0 5px 0 #d33131" onclick="selfGrade(false)">פספסתי</button>
+  <button class="bigbtn" style="margin:0" onclick="selfGrade(true)">אמרתי הכול ✓</button></div>`;return}
+ let ok;
+ if(q.type==='order'){ok=JSON.stringify(L.order)===JSON.stringify(q.answer)}
+ else{ok=L.sel===q.answer;const e=$('o'+q.answer);if(e)e.classList.add('good');if(!ok&&$('o'+L.sel))$('o'+L.sel).classList.add('bad')}
+ L.checked=true;grade(q,ok);
+ if(ok){L.correct++;S.xp+=10}else{L.hearts--;if(L.unitId!=='exam')L.qs.push(q)}
+ bumpStreak();save();$('hearts').textContent='❤️ '+Math.max(L.hearts,0);
+ $('foot').className='foot '+(ok?'ok':'no');
+ $('footin').innerHTML=`<div class="fb ${ok?'ok':'no'}">${ok?'מצוין! ✓':'לא בדיוק'}</div><div class="explain">${q.explain}</div>
+ <button class="bigbtn" style="margin:0;${ok?'':'background:var(--red);box-shadow:0 5px 0 #d33131'}" onclick="next()">המשך</button>`;
+}
+function selfGrade(ok){const q=L.qs[L.i];grade(q,ok);if(ok){L.correct++;S.xp+=10}else{L.hearts--;L.qs.push(q)}bumpStreak();save();next()}
+function next(){
+ if(L.hearts<=0&&L.unitId!=='exam')return finish(false);
+ L.i++;if(L.i>=L.qs.length)return finish(true);show();
+}
+function finish(won){
+ const pct=Math.round(L.correct/L.total*100);
+ if(won&&L.unitId&&L.unitId!=='exam'){S.done[L.unitId]=Math.max(S.done[L.unitId]||0,pct);save()}
+ $('barFill').style.width='100%';
+ $('lbody').innerHTML=`<div class="done"><div class="big">${won?'🏆':'💪'}</div>
+ <h2>${won?'שיעור הושלם!':'נגמרו הלבבות'}</h2>
+ <p>ענית נכון על ${L.correct} מתוך ${L.total} · ${pct}%<br>⭐ +${L.correct*10} נקודות</p>
+ ${won?'':'<p>הטעויות יחזרו בחזרה החכמה. נסי שוב — ככה לומדים.</p>'}</div>`;
+ $('foot').className='foot';$('footin').innerHTML=`<button class="bigbtn" style="margin:0" onclick="quit()">חזרה למסלול</button>`;
+}
+renderHome();
+let deferred;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('installBtn').style.display='block'});
+$('installBtn').onclick=()=>deferred&&deferred.prompt();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+</body></html>
